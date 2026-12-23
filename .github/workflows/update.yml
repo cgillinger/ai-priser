@@ -4,9 +4,13 @@ on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: update-prices
@@ -14,14 +18,19 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
       - name: Hämta priser
+        if: github.event_name != 'push'
         run: python3 scripts/update.py
       - name: Spara om något ändrats
+        if: github.event_name != 'push'
         run: |
           git add data/
           if ! git diff --cached --quiet; then
@@ -30,3 +39,11 @@ jobs:
             git commit -m "Priser $(date -u +%F)"
             git push
           fi
+      # Commits gjorda med GITHUB_TOKEN bygger inte om Pages av sig själva, därför publiceras sidan här.
+      - name: Samla sidan
+        run: mkdir _site && cp -r index.html style.css app.js data _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

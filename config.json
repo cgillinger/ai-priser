@@ -9,6 +9,8 @@
     {"id": "qwen", "name": "Qwen", "litellm": "qwen"}
   ],
   "exclude": ["cyber", "guard", "image", "banana", "lyria", "voxtral", "codestral", "pixtral", "omni", "-exp", "multi-agent"],
+  "dated_suffix": "-(\\d{8}|\\d{2}-\\d{2}|\\d{4})$",
+  "same_price_variants": ["-pro"],
   "classes": [
     {"id": "topp", "name": "Topp", "min_output_usd": 15},
     {"id": "mellan", "name": "Mellan", "min_output_usd": 3},
@@ -16,7 +18,7 @@
   ],
   "always_include": [],
   "mine": [
-    {"pattern": "mistral-small", "label": "Colophon kör denna"},
+    {"pattern": "mistral-small", "label": "Colophon kör denna", "url": "https://github.com/cgillinger/colophon"},
     {"pattern": "claude-sonnet", "label": "Rescribe kör denna"},
     {"pattern": "claude-haiku", "label": "Rescribe kör denna"}
   ],
@@ -39,13 +41,16 @@
     },
     {
       "name": "Uppmätt i riktiga appar",
-      "intro": "Colophon är ett e-boksbibliotek. Rescribe är ett verktyg som gör inskannade boksidor till text.",
+      "intro": "Uppgifter som apparna faktiskt skickar till modellen.",
       "measures": [
         {"id": "ordforklaring", "name": "Ordförklaring i Colophons läsare", "short": "Ordförklaringar per krona", "in": 124, "out": 115, "unit": "per_krona",
+         "app": "Colophon", "app_url": "https://github.com/cgillinger/colophon", "app_about": "självhostat e-boksbibliotek med metadatahantering och trådlös Kobo-synk",
          "help": "Läsaren markerar ett ord och får det förklarat i sitt sammanhang.", "basis": "Uppmätt: 124 tokens in och 115 ut."},
         {"id": "metadata", "name": "Metadataförslag för en bok i Colophon", "short": "Bokmetadata per krona", "in": 783, "out": 435, "unit": "per_krona",
+         "app": "Colophon", "app_url": "https://github.com/cgillinger/colophon", "app_about": "självhostat e-boksbibliotek med metadatahantering och trådlös Kobo-synk",
          "help": "AI föreslår serie, ämnen med mera för en bok.", "basis": "Uppmätt: 783 tokens in och 435 ut."},
         {"id": "rescribe", "name": "Rescribe läser en bok på 300 sidor", "short": "Skriva av en inskannad bok", "in": 813000, "out": 280800, "unit": "kr", "image": true,
+         "app": "Rescribe", "app_url": "", "app_about": "verktyg som gör inskannade boksidor till text",
          "help": "AI läser varje sidbild och skriver av den. Direktpris; köläge kostar hälften.", "basis": "Uppmätt: 2 710 tokens in och 936 ut per sida, gånger 300. Kräver bildinmatning."}
       ]
     }

@@ -7,6 +7,12 @@ const el = (tag, attrs = {}, ...children) => {
   node.append(...children.filter((child) => child !== null && child !== ""));
   return node;
 };
+/* Texten med appnamnet som länk, när måttet har en adress. */
+const link = (url, text) => el("a", { href: url, rel: "noopener" }, text);
+const linked = (text, measure) => {
+  const at = measure.app_url ? text.indexOf(measure.app) : -1;
+  return at < 0 ? [text] : [text.slice(0, at), link(measure.app_url, measure.app), text.slice(at + measure.app.length)];
+};
 const number = (digits) => new Intl.NumberFormat("sv-SE", { maximumSignificantDigits: digits });
 const two = number(2);
 const three = number(3);
@@ -63,7 +69,7 @@ function row(model, maxima) {
     el("div", { class: "meta" },
       el("span", {}, model.provider_name),
       el("span", {}, className),
-      model.mine ? el("span", { class: "mine" }, model.mine) : null,
+      model.mine ? el("span", { class: "mine" }, model.mine.url ? link(model.mine.url, model.mine.label) : model.mine.label) : null,
       isNew ? el("span", { class: "new" }, "Ny") : null)));
 
   measures.forEach((measure) => {
@@ -128,16 +134,21 @@ function build() {
   const top = el("tr", {}, header("model", "Modell", { rowspan: "2", class: "model" }));
   const bottom = el("tr");
   const options = [["model", "Leverantör och modell"]];
+  const apps = new Set();
   for (const group of data.measure_groups) {
     top.append(el("th", { colspan: group.measures.length, class: "group", scope: "colgroup" }, group.name));
     group.measures.forEach((measure, i) => {
       const label = measure.unit === "per_krona" ? `${measure.name}, antal per krona` : `${measure.name}, kr`;
       bottom.append(header(measure.id, label, { title: measure.help, class: i ? "" : "groupstart" }));
       options.push([measure.id, measure.short]);
-      $("#basis").append(el("li", {}, `${measure.name}: ${measure.basis}`));
+      $("#basis").append(el("li", {}, ...linked(`${measure.name}: ${measure.basis}`, measure)));
+      if (measure.app && !apps.has(measure.app)) {
+        apps.add(measure.app);
+        $("#apps").append(el("li", {}, ...linked(`${measure.app}: ${measure.app_about}.`, measure)));
+      }
     });
     const list = el("dl");
-    group.measures.forEach((m) => list.append(el("dt", {}, m.name), el("dd", {}, m.help)));
+    group.measures.forEach((m) => list.append(el("dt", {}, ...linked(m.name, m)), el("dd", {}, m.help)));
     $("#explain").append(el("p", {}, `${group.name}. ${group.intro}`), list);
   }
   top.append(header("usd_out", "$ per miljon tokens, in / ut", { rowspan: "2", class: "groupstart" }));
@@ -149,8 +160,9 @@ function build() {
     if (!$(`#provider option[value="${m.provider}"]`)) $("#provider").append(el("option", { value: m.provider }, m.provider_name));
   }
   for (const c of data.classes) $("#class").append(el("option", { value: c.id }, c.name));
-  const [high, mid] = data.classes;
-  $("#classnote").textContent = `${high.name} från ${high.min_output_usd} $, ${mid.name} från ${mid.min_output_usd} $ och Lätt därunder`;
+  $("#classnote").textContent = data.classes
+    .map((c, i) => c.min_output_usd ? `${c.name} från ${c.min_output_usd} $` : `${c.name} under ${data.classes[i - 1].min_output_usd} $`)
+    .join(", ");
 
   $("#provider").addEventListener("change", render);
   $("#class").addEventListener("change", render);
@@ -160,7 +172,7 @@ function build() {
 
 function showAge() {
   const hours = (Date.now() - new Date(data.generated_at)) / 36e5;
-  const age = hours < 1 ? "mindre än en timme" : hours < 48 ? `${Math.floor(hours)} timmar` : `${Math.floor(hours / 24)} dygn`;
+  const age = hours < 1 ? "mindre än en timme" : hours < 48 ? `${Math.floor(hours)} ${Math.floor(hours) === 1 ? "timme" : "timmar"}` : `${Math.floor(hours / 24)} dygn`;
   $("#status").textContent = `Priser hämtade ${day(data.date)}, för ${age} sedan. Kurs: 1 dollar = ${data.fx.usd_sek.toLocaleString("sv-SE", { maximumFractionDigits: 2 })} kr (${day(data.fx.date)}).`;
   if (hours > 48) {
     $("#warning").textContent = `Uppgifterna är ${age} gamla. Den dagliga uppdateringen har inte fungerat, så priserna kan ha ändrats.`;

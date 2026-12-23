@@ -72,7 +72,7 @@
   },
   {
    "name": "Uppmätt i riktiga appar",
-   "intro": "Colophon är ett e-boksbibliotek. Rescribe är ett verktyg som gör inskannade boksidor till text.",
+   "intro": "Uppgifter som apparna faktiskt skickar till modellen.",
    "measures": [
     {
      "id": "ordforklaring",
@@ -81,6 +81,9 @@
      "in": 124,
      "out": 115,
      "unit": "per_krona",
+     "app": "Colophon",
+     "app_url": "https://github.com/cgillinger/colophon",
+     "app_about": "självhostat e-boksbibliotek med metadatahantering och trådlös Kobo-synk",
      "help": "Läsaren markerar ett ord och får det förklarat i sitt sammanhang.",
      "basis": "Uppmätt: 124 tokens in och 115 ut."
     },
@@ -91,6 +94,9 @@
      "in": 783,
      "out": 435,
      "unit": "per_krona",
+     "app": "Colophon",
+     "app_url": "https://github.com/cgillinger/colophon",
+     "app_about": "självhostat e-boksbibliotek med metadatahantering och trådlös Kobo-synk",
      "help": "AI föreslår serie, ämnen med mera för en bok.",
      "basis": "Uppmätt: 783 tokens in och 435 ut."
     },
@@ -102,6 +108,9 @@
      "out": 280800,
      "unit": "kr",
      "image": true,
+     "app": "Rescribe",
+     "app_url": "",
+     "app_about": "verktyg som gör inskannade boksidor till text",
      "help": "AI läser varje sidbild och skriver av den. Direktpris; köläge kostar hälften.",
      "basis": "Uppmätt: 2 710 tokens in och 936 ut per sida, gånger 300. Kräver bildinmatning."
     }
@@ -158,7 +167,10 @@
    "context_length": 1000000,
    "image": true,
    "created": 1797877358,
-   "mine": "Rescribe kör denna"
+   "mine": {
+    "label": "Rescribe kör denna",
+    "url": ""
+   }
   },
   {
    "id": "anthropic/claude-haiku-5.5",
@@ -183,7 +195,10 @@
    "context_length": 1000000,
    "image": true,
    "created": 1791397883,
-   "mine": "Rescribe kör denna"
+   "mine": {
+    "label": "Rescribe kör denna",
+    "url": ""
+   }
   },
   {
    "id": "openai/gpt-6.3-astra",
@@ -433,7 +448,10 @@
    "context_length": 262144,
    "image": true,
    "created": 1773695685,
-   "mine": "Colophon kör denna"
+   "mine": {
+    "label": "Colophon kör denna",
+    "url": "https://github.com/cgillinger/colophon"
+   }
   },
   {
    "id": "mistralai/mistral-5-nano",

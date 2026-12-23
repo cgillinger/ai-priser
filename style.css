@@ -8,6 +8,7 @@
     --accent: #84c4ea; --bar: #3f7596; --up: #ff9a8a; --down: #7fd19c; --warn: #43360f; }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0 auto; max-width: 84rem; padding: 2rem 1.25rem 3rem; background: var(--paper); color: var(--ink);
   font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 h1, h2 { font-family: Charter, "Bitstream Charter", "Iowan Old Style", Cambria, Georgia, serif; line-height: 1.15; text-wrap: balance; }
@@ -46,6 +47,8 @@ thead button:focus-visible { outline: 2px solid var(--accent); }
 .usd div { white-space: nowrap; }
 .usd .note { white-space: normal; }
 .up { color: var(--up); } .down { color: var(--down); }
+#apps { list-style: none; padding: 0; color: var(--soft); font-size: .85rem; }
+.mine a { color: inherit; }
 footer { margin-top: 2.5rem; border-top: 2px solid var(--ink); }
 .sortsel { display: none; }
 

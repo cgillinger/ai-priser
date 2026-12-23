@@ -21,11 +21,13 @@ GitHub Actions kör det en gång per dygn. Misslyckas en källa skrivs ingenting
 
 Lokalt: `python3 -m http.server` i den här katalogen.
 
-Publicering: GitHub Pages från huvudgrenens rot (Settings, Pages, "Deploy from a branch").
+Publicering: välj "GitHub Actions" som källa för Pages i repots inställningar. Arbetsflödet publicerar
+sidan efter varje körning och efter varje push till `main`.
 
 ## Ändra i `config.json`
 - `providers`: leverantörer (OpenRouter-prefix, visningsnamn, LiteLLM-prefix)
 - `exclude`: delsträngar i modell-id som utesluter en modell
+- `dated_suffix`, `same_price_variants`: vilka dubbletter som utesluts
 - `classes`: prisklasser efter utpris i dollar per miljon tokens
 - `always_include`: modell-id som alltid visas
 - `mine`: mönster och etikett; nyaste matchande modell visas alltid

@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parent.parent
 OPENROUTER = "https://openrouter.ai/api/v1/models"
 LITELLM = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
 FX = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=SEK"
-DATE_SUFFIX = re.compile(r"-(\d{8}|\d{2}-\d{2}|\d{4})$")
 
 
 def fetch(url):
@@ -61,17 +60,17 @@ def candidates(openrouter, litellm, config):
             continue
         usable[model_id] = (model, provider, name, (price_in, price_out))
 
+    date_suffix = re.compile(config["dated_suffix"])
     result = []
     for model_id, (model, provider, name, or_price) in usable.items():
         if any(pattern in model_id for pattern in config["exclude"]):
             continue
-        undated = DATE_SUFFIX.sub("", model_id)
+        undated = date_suffix.sub("", model_id)
         if undated != model_id and undated in usable:
             continue
-        if model_id.endswith("-pro"):
-            base = usable.get(model_id[:-4])
-            if base and base[3] == or_price:
-                continue
+        if any(model_id.endswith(s) and (base := usable.get(model_id[:-len(s)])) and base[3] == or_price
+               for s in config["same_price_variants"]):
+            continue
         list_price = litellm_price(name, providers[provider]["litellm"], litellm)
         price = list_price or or_price
         differs = bool(list_price) and any(
@@ -108,7 +107,7 @@ def select(models, config):
     for rule in config["mine"]:
         match = next((m for m in newest_first if rule["pattern"] in m["id"]), None)
         if match:
-            match["mine"] = rule["label"]
+            match["mine"] = {"label": rule["label"], "url": rule.get("url", "")}
             chosen[match["id"]] = match
     for model in newest_first:
         if model["id"] in config["always_include"]:
