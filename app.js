@@ -86,7 +86,7 @@ function row(model, maxima) {
     el("div", { class: "meta" },
       el("span", {}, model.pricing_url ? link(model.pricing_url, model.provider_name, `${model.provider_name}s egen prissida`) : model.provider_name),
       el("span", {}, className),
-      model.mine ? el("span", { class: "mine" }, model.mine.url ? link(model.mine.url, model.mine.label) : model.mine.label) : null,
+      model.mine ? el("span", { class: "mine" }, model.mine.url ? link(model.mine.url, `${model.mine.label} ↗`) : model.mine.label) : null,
       isNew ? el("span", { class: "new" }, "Ny") : null),
     localNote(model)));
 
@@ -157,12 +157,15 @@ function build() {
     top.append(el("th", { colspan: group.measures.length, class: "group", scope: "colgroup" }, group.name));
     group.measures.forEach((measure, i) => {
       const label = measure.unit === "per_krona" ? `${measure.name}, antal per krona` : `${measure.name}, kr`;
-      bottom.append(header(measure.id, label, { title: measure.help, class: i ? "" : "groupstart" }));
+      const th = header(measure.id, label, { title: measure.help, class: i ? "" : "groupstart" });
+      if (measure.app_url) th.append(el("a", { href: measure.app_url, rel: "noopener", class: "applink" }, `${measure.app} på GitHub ↗`));
+      bottom.append(th);
       options.push([measure.id, measure.short]);
       $("#basis").append(el("li", {}, ...linked(`${measure.name}: ${measure.basis}`, measure)));
       if (measure.app && !apps.has(measure.app)) {
         apps.add(measure.app);
-        $("#apps").append(el("li", {}, ...linked(`${measure.app}: ${measure.app_about}.`, measure)));
+        $("#apps").append(el("li", {}, el("strong", {}, measure.app), `: ${measure.app_about}. `,
+          measure.app_url ? el("a", { href: measure.app_url, rel: "noopener", class: "applink" }, `Se ${measure.app} på GitHub ↗`) : ""));
       }
     });
     const list = el("dl");

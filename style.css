@@ -48,7 +48,7 @@ thead button:focus-visible { outline: 2px solid var(--accent); }
 .usd .note { white-space: normal; }
 .up { color: var(--up); } .down { color: var(--down); }
 #apps { list-style: none; padding: 0; color: var(--soft); font-size: .85rem; }
-.mine a { color: inherit; }
+.mine a { color: var(--accent); text-decoration: underline; }
 footer { margin-top: 2.5rem; border-top: 2px solid var(--ink); }
 .sortsel { display: none; }
 
@@ -69,3 +69,7 @@ footer { margin-top: 2.5rem; border-top: 2px solid var(--ink); }
 }
 
 .local { color: var(--accent); font-size: .8rem; margin-top: .15rem; }
+.applink { display: inline-block; margin-top: .25rem; padding: .05rem .45rem; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); font-size: .78rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.applink:hover, .applink:focus-visible { background: var(--accent); color: var(--paper); }
+th .applink { display: block; width: max-content; margin-left: auto; font-weight: 500; }
