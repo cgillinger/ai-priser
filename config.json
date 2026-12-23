@@ -8,7 +8,7 @@
     {"id": "deepseek", "name": "DeepSeek", "litellm": "deepseek"},
     {"id": "qwen", "name": "Qwen", "litellm": "qwen"}
   ],
-  "exclude": ["cyber", "guard", "image", "banana", "lyria", "voxtral", "codestral", "pixtral", "omni", "-exp", "multi-agent"],
+  "exclude": ["cyber", "guard", "image", "banana", "lyria", "voxtral", "codestral", "pixtral", "omni", "-exp", "multi-agent", "mythos", "chat-latest"],
   "dated_suffix": "-(\\d{8}|\\d{2}-\\d{2}|\\d{4})$",
   "same_price_variants": ["-pro"],
   "classes": [
@@ -16,6 +16,7 @@
     {"id": "mellan", "name": "Mellan", "min_output_usd": 3},
     {"id": "latt", "name": "Lätt", "min_output_usd": 0}
   ],
+  "family_max_age_days": 180,
   "always_include": [],
   "mine": [
     {"pattern": "mistral-small", "label": "Colophon kör denna", "url": "https://github.com/cgillinger/colophon"},

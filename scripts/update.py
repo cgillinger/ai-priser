@@ -95,15 +95,36 @@ def candidates(openrouter, litellm, config):
     return result
 
 
+def family(model, config):
+    """Modellfamilj: id utan versionsnummer och utan variantsuffix, t.ex. claude-opus eller gpt-sol."""
+    name = model["id"].split("/", 1)[1]
+    for suffix in config["same_price_variants"]:
+        if name.endswith(suffix):
+            name = name[:-len(suffix)]
+    name = re.sub(r"-+", "-", re.sub(r"\d+(\.\d+)*", "", name)).strip("-")
+    return model["provider"], name
+
+
 def select(models, config):
     newest_first = sorted(models, key=lambda m: (m["created"], m["id"]), reverse=True)
     chosen = {}
+    # Golv: den nyaste modellen i varje prisklass per leverantör, oavsett ålder.
     seen_classes = set()
     for model in newest_first:
         key = (model["provider"], model["class"])
         if key not in seen_classes:
             seen_classes.add(key)
             chosen[model["id"]] = model
+    # Den nyaste modellen i varje familj, om den är tillräckligt ny. Gör att toppmodeller
+    # som delar prisklass (t.ex. två modeller över 15 dollar) båda kommer med.
+    cutoff = (newest_first[0]["created"] if newest_first else 0) - config["family_max_age_days"] * 86400
+    seen_families = set()
+    for model in newest_first:
+        key = family(model, config)
+        if key not in seen_families:
+            seen_families.add(key)
+            if model["created"] >= cutoff:
+                chosen[model["id"]] = model
     for rule in config["mine"]:
         match = next((m for m in newest_first if rule["pattern"] in m["id"]), None)
         if match:

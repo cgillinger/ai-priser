@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T13:40:21+00:00",
+ "generated_at": "2026-12-23T13:45:17+00:00",
  "date": "2026-12-23",
  "fx": {
   "usd_sek": 10.529,
@@ -119,6 +119,31 @@
  ],
  "default_sort": "las1000",
  "models": [
+  {
+   "id": "anthropic/claude-fable-5.2",
+   "provider": "anthropic",
+   "provider_name": "Anthropic",
+   "name": "Claude Fable 5.2",
+   "class": "topp",
+   "price": [
+    8.0,
+    40.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    8.0,
+    40.0
+   ],
+   "litellm": [
+    8.0,
+    40.0
+   ],
+   "differs": false,
+   "context_length": 1000000,
+   "image": true,
+   "created": 1794253781,
+   "mine": null
+  },
   {
    "id": "anthropic/claude-opus-5.6",
    "provider": "anthropic",
@@ -251,6 +276,31 @@
    "mine": null
   },
   {
+   "id": "openai/gpt-6.1-terra",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "name": "GPT-6.1 Terra",
+   "class": "mellan",
+   "price": [
+    1.0,
+    5.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    1.0,
+    5.0
+   ],
+   "litellm": [
+    1.0,
+    5.0
+   ],
+   "differs": false,
+   "context_length": 1050000,
+   "image": true,
+   "created": 1793038409,
+   "mine": null
+  },
+  {
    "id": "openai/gpt-6-luna",
    "provider": "openai",
    "provider_name": "OpenAI",
@@ -273,6 +323,56 @@
    "context_length": 1050000,
    "image": true,
    "created": 1790100786,
+   "mine": null
+  },
+  {
+   "id": "google/gemini-4-argon",
+   "provider": "google",
+   "provider_name": "Google",
+   "name": "Gemini 4 Argon",
+   "class": "topp",
+   "price": [
+    4.0,
+    20.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    4.0,
+    20.0
+   ],
+   "litellm": [
+    4.0,
+    20.0
+   ],
+   "differs": false,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1791907477,
+   "mine": null
+  },
+  {
+   "id": "google/gemini-4-carbon",
+   "provider": "google",
+   "provider_name": "Google",
+   "name": "Gemini 4 Carbon",
+   "class": "topp",
+   "price": [
+    4.0,
+    20.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    4.0,
+    20.0
+   ],
+   "litellm": [
+    4.0,
+    20.0
+   ],
+   "differs": false,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1794326871,
    "mine": null
   },
   {
@@ -301,6 +401,31 @@
    "mine": null
   },
   {
+   "id": "google/gemini-4-hydrogen",
+   "provider": "google",
+   "provider_name": "Google",
+   "name": "Gemini 4 Hydrogen",
+   "class": "mellan",
+   "price": [
+    1.5,
+    7.5
+   ],
+   "source": "litellm",
+   "openrouter": [
+    1.5,
+    7.5
+   ],
+   "litellm": [
+    1.5,
+    7.5
+   ],
+   "differs": false,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1794506460,
+   "mine": null
+  },
+  {
    "id": "google/gemini-helium",
    "provider": "google",
    "provider_name": "Google",
@@ -323,6 +448,31 @@
    "context_length": 1048576,
    "image": true,
    "created": 1797612338,
+   "mine": null
+  },
+  {
+   "id": "google/gemini-3.8-flash",
+   "provider": "google",
+   "provider_name": "Google",
+   "name": "Gemini 3.8 Flash",
+   "class": "mellan",
+   "price": [
+    0.75,
+    3.75
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.825,
+    4.125
+   ],
+   "litellm": [
+    0.75,
+    3.75
+   ],
+   "differs": true,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1788362056,
    "mine": null
   },
   {
@@ -426,6 +576,56 @@
    "mine": null
   },
   {
+   "id": "mistralai/mistral-large-4-0",
+   "provider": "mistralai",
+   "provider_name": "Mistral",
+   "name": "Mistral Large 4",
+   "class": "latt",
+   "price": [
+    0.7,
+    2.1
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.7,
+    2.1
+   ],
+   "litellm": [
+    0.7,
+    2.1
+   ],
+   "differs": false,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1791294122,
+   "mine": null
+  },
+  {
+   "id": "mistralai/mistral-5-flash",
+   "provider": "mistralai",
+   "provider_name": "Mistral",
+   "name": "Mistral 5 Flash",
+   "class": "latt",
+   "price": [
+    0.21,
+    0.6
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.084,
+    0.24
+   ],
+   "litellm": [
+    0.21,
+    0.6
+   ],
+   "differs": true,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1797522689,
+   "mine": null
+  },
+  {
    "id": "mistralai/mistral-small-2603",
    "provider": "mistralai",
    "provider_name": "Mistral",
@@ -526,6 +726,50 @@
    "mine": null
   },
   {
+   "id": "qwen/qwen3.8-max-prime",
+   "provider": "qwen",
+   "provider_name": "Qwen",
+   "name": "Qwen3.8 Max Prime",
+   "class": "mellan",
+   "price": [
+    4.0,
+    12.0
+   ],
+   "source": "openrouter",
+   "openrouter": [
+    4.0,
+    12.0
+   ],
+   "litellm": null,
+   "differs": false,
+   "context_length": 1000000,
+   "image": true,
+   "created": 1790191228,
+   "mine": null
+  },
+  {
+   "id": "qwen/qwen3.8-2.4t-a95b",
+   "provider": "qwen",
+   "provider_name": "Qwen",
+   "name": "Qwen3.8 2.4T A95B",
+   "class": "mellan",
+   "price": [
+    2.0,
+    6.0
+   ],
+   "source": "openrouter",
+   "openrouter": [
+    2.0,
+    6.0
+   ],
+   "litellm": null,
+   "differs": false,
+   "context_length": 1000000,
+   "image": false,
+   "created": 1786551702,
+   "mine": null
+  },
+  {
    "id": "qwen/qwen4-max",
    "provider": "qwen",
    "provider_name": "Qwen",
@@ -545,6 +789,50 @@
    "context_length": 1000000,
    "image": true,
    "created": 1794795526,
+   "mine": null
+  },
+  {
+   "id": "qwen/qwen3.8-27b",
+   "provider": "qwen",
+   "provider_name": "Qwen",
+   "name": "Qwen3.8 27B",
+   "class": "latt",
+   "price": [
+    0.06,
+    1.96
+   ],
+   "source": "openrouter",
+   "openrouter": [
+    0.06,
+    1.96
+   ],
+   "litellm": null,
+   "differs": false,
+   "context_length": 1024000,
+   "image": true,
+   "created": 1786722910,
+   "mine": null
+  },
+  {
+   "id": "qwen/qwen3.8-flash",
+   "provider": "qwen",
+   "provider_name": "Qwen",
+   "name": "Qwen3.8 Flash",
+   "class": "latt",
+   "price": [
+    0.15,
+    0.47
+   ],
+   "source": "openrouter",
+   "openrouter": [
+    0.15,
+    0.47
+   ],
+   "litellm": null,
+   "differs": false,
+   "context_length": 1000000,
+   "image": true,
+   "created": 1787773060,
    "mine": null
   },
   {

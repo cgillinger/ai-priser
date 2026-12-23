@@ -30,6 +30,7 @@ sidan efter varje körning och efter varje push till `main`.
 - `dated_suffix`, `same_price_variants`: vilka dubbletter som utesluts
 - `classes`: prisklasser efter utpris i dollar per miljon tokens
 - `always_include`: modell-id som alltid visas
+- `family_max_age_days`: hur gammal den nyaste modellen i en familj får vara för att visas
 - `mine`: mönster och etikett; nyaste matchande modell visas alltid
 - `measure_groups`: måtten (tokens in och ut, enhet `kr` eller `per_krona`, ev. `image`, `min_context`)
 
