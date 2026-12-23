@@ -1,10 +1,40 @@
 {
- "generated_at": "2026-12-23T13:48:29+00:00",
+ "generated_at": "2026-12-23T14:11:23+00:00",
  "date": "2026-12-23",
  "fx": {
   "usd_sek": 10.529,
   "date": "2026-12-22"
  },
+ "providers": [
+  {
+   "name": "Anthropic",
+   "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  {
+   "name": "OpenAI",
+   "pricing_url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "name": "Google",
+   "pricing_url": "https://aistudio.google.com/docs/pricing"
+  },
+  {
+   "name": "xAI",
+   "pricing_url": "https://docs.grok.com/developers/models"
+  },
+  {
+   "name": "Mistral",
+   "pricing_url": "https://docs.mistral.ai/inference/pricing"
+  },
+  {
+   "name": "DeepSeek",
+   "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing/"
+  },
+  {
+   "name": "Qwen",
+   "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+  }
+ ],
  "classes": [
   {
    "id": "topp",
@@ -124,6 +154,7 @@
    "id": "anthropic/claude-fable-5.2",
    "provider": "anthropic",
    "provider_name": "Anthropic",
+   "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing",
    "name": "Claude Fable 5.2",
    "class": "topp",
    "price": [
@@ -150,6 +181,7 @@
    "id": "anthropic/claude-opus-5.6",
    "provider": "anthropic",
    "provider_name": "Anthropic",
+   "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing",
    "name": "Claude Opus 5.6",
    "class": "topp",
    "price": [
@@ -176,6 +208,7 @@
    "id": "anthropic/claude-sonnet-5.6",
    "provider": "anthropic",
    "provider_name": "Anthropic",
+   "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing",
    "name": "Claude Sonnet 5.6",
    "class": "mellan",
    "price": [
@@ -205,6 +238,7 @@
    "id": "anthropic/claude-haiku-5.5",
    "provider": "anthropic",
    "provider_name": "Anthropic",
+   "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing",
    "name": "Claude Haiku 5.5",
    "class": "latt",
    "price": [
@@ -242,6 +276,7 @@
    "id": "openai/gpt-6.3-astra",
    "provider": "openai",
    "provider_name": "OpenAI",
+   "pricing_url": "https://developers.openai.com/api/docs/pricing",
    "name": "GPT-6.3 Astra",
    "class": "topp",
    "price": [
@@ -276,6 +311,7 @@
    "id": "openai/gpt-6.2-sol",
    "provider": "openai",
    "provider_name": "OpenAI",
+   "pricing_url": "https://developers.openai.com/api/docs/pricing",
    "name": "GPT-6.2 Sol",
    "class": "mellan",
    "price": [
@@ -310,6 +346,7 @@
    "id": "openai/gpt-6.1-terra",
    "provider": "openai",
    "provider_name": "OpenAI",
+   "pricing_url": "https://developers.openai.com/api/docs/pricing",
    "name": "GPT-6.1 Terra",
    "class": "mellan",
    "price": [
@@ -344,6 +381,7 @@
    "id": "openai/gpt-6-luna",
    "provider": "openai",
    "provider_name": "OpenAI",
+   "pricing_url": "https://developers.openai.com/api/docs/pricing",
    "name": "GPT-6 Luna",
    "class": "latt",
    "price": [
@@ -378,6 +416,7 @@
    "id": "google/gemini-4-argon",
    "provider": "google",
    "provider_name": "Google",
+   "pricing_url": "https://aistudio.google.com/docs/pricing",
    "name": "Gemini 4 Argon",
    "class": "topp",
    "price": [
@@ -404,6 +443,7 @@
    "id": "google/gemini-4-carbon",
    "provider": "google",
    "provider_name": "Google",
+   "pricing_url": "https://aistudio.google.com/docs/pricing",
    "name": "Gemini 4 Carbon",
    "class": "topp",
    "price": [
@@ -430,6 +470,7 @@
    "id": "google/gemini-4-neon",
    "provider": "google",
    "provider_name": "Google",
+   "pricing_url": "https://aistudio.google.com/docs/pricing",
    "name": "Gemini 4 Neon",
    "class": "topp",
    "price": [
@@ -456,6 +497,7 @@
    "id": "google/gemini-4-hydrogen",
    "provider": "google",
    "provider_name": "Google",
+   "pricing_url": "https://aistudio.google.com/docs/pricing",
    "name": "Gemini 4 Hydrogen",
    "class": "mellan",
    "price": [
@@ -482,6 +524,7 @@
    "id": "google/gemini-helium",
    "provider": "google",
    "provider_name": "Google",
+   "pricing_url": "https://aistudio.google.com/docs/pricing",
    "name": "Gemini Helium",
    "class": "mellan",
    "price": [
@@ -508,6 +551,7 @@
    "id": "google/gemini-3.8-flash",
    "provider": "google",
    "provider_name": "Google",
+   "pricing_url": "https://aistudio.google.com/docs/pricing",
    "name": "Gemini 3.8 Flash",
    "class": "mellan",
    "price": [
@@ -534,6 +578,7 @@
    "id": "google/gemini-3.5-flash-lite",
    "provider": "google",
    "provider_name": "Google",
+   "pricing_url": "https://aistudio.google.com/docs/pricing",
    "name": "Gemini 3.5 Flash Lite",
    "class": "latt",
    "price": [
@@ -560,6 +605,7 @@
    "id": "x-ai/grok-4.7",
    "provider": "x-ai",
    "provider_name": "xAI",
+   "pricing_url": "https://docs.grok.com/developers/models",
    "name": "Grok 4.7",
    "class": "mellan",
    "price": [
@@ -594,6 +640,7 @@
    "id": "x-ai/grok-4.3",
    "provider": "x-ai",
    "provider_name": "xAI",
+   "pricing_url": "https://docs.grok.com/developers/models",
    "name": "Grok 4.3",
    "class": "latt",
    "price": [
@@ -628,6 +675,7 @@
    "id": "mistralai/mistral-medium-3-5",
    "provider": "mistralai",
    "provider_name": "Mistral",
+   "pricing_url": "https://docs.mistral.ai/inference/pricing",
    "name": "Mistral Medium 3.5",
    "class": "mellan",
    "price": [
@@ -654,6 +702,7 @@
    "id": "mistralai/mistral-large-4-0",
    "provider": "mistralai",
    "provider_name": "Mistral",
+   "pricing_url": "https://docs.mistral.ai/inference/pricing",
    "name": "Mistral Large 4",
    "class": "latt",
    "price": [
@@ -680,6 +729,7 @@
    "id": "mistralai/mistral-5-flash",
    "provider": "mistralai",
    "provider_name": "Mistral",
+   "pricing_url": "https://docs.mistral.ai/inference/pricing",
    "name": "Mistral 5 Flash",
    "class": "latt",
    "price": [
@@ -706,6 +756,7 @@
    "id": "mistralai/mistral-small-2603",
    "provider": "mistralai",
    "provider_name": "Mistral",
+   "pricing_url": "https://docs.mistral.ai/inference/pricing",
    "name": "Mistral Small 4",
    "class": "latt",
    "price": [
@@ -735,6 +786,7 @@
    "id": "mistralai/mistral-5-nano",
    "provider": "mistralai",
    "provider_name": "Mistral",
+   "pricing_url": "https://docs.mistral.ai/inference/pricing",
    "name": "Mistral 5 Nano",
    "class": "latt",
    "price": [
@@ -761,6 +813,7 @@
    "id": "deepseek/deepseek-v4-pro",
    "provider": "deepseek",
    "provider_name": "DeepSeek",
+   "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing/",
    "name": "DeepSeek V4 Pro 0423",
    "class": "mellan",
    "price": [
@@ -787,6 +840,7 @@
    "id": "deepseek/deepseek-v4.1-flash",
    "provider": "deepseek",
    "provider_name": "DeepSeek",
+   "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing/",
    "name": "DeepSeek V4.1 Flash",
    "class": "latt",
    "price": [
@@ -810,6 +864,7 @@
    "id": "qwen/qwen3.8-max-prime",
    "provider": "qwen",
    "provider_name": "Qwen",
+   "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "name": "Qwen3.8 Max Prime",
    "class": "mellan",
    "price": [
@@ -833,6 +888,7 @@
    "id": "qwen/qwen3.8-2.4t-a95b",
    "provider": "qwen",
    "provider_name": "Qwen",
+   "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "name": "Qwen3.8 2.4T A95B",
    "class": "mellan",
    "price": [
@@ -856,6 +912,7 @@
    "id": "qwen/qwen4-max",
    "provider": "qwen",
    "provider_name": "Qwen",
+   "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "name": "Qwen4 Max",
    "class": "mellan",
    "price": [
@@ -879,6 +936,7 @@
    "id": "qwen/qwen3.8-27b",
    "provider": "qwen",
    "provider_name": "Qwen",
+   "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "name": "Qwen3.8 27B",
    "class": "latt",
    "price": [
@@ -902,6 +960,7 @@
    "id": "qwen/qwen3.8-flash",
    "provider": "qwen",
    "provider_name": "Qwen",
+   "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "name": "Qwen3.8 Flash",
    "class": "latt",
    "price": [
@@ -925,6 +984,7 @@
    "id": "qwen/qwen4-35b-a3b",
    "provider": "qwen",
    "provider_name": "Qwen",
+   "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "name": "Qwen4 35B A3B",
    "class": "latt",
    "price": [

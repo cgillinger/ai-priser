@@ -8,7 +8,7 @@ const el = (tag, attrs = {}, ...children) => {
   return node;
 };
 /* Texten med appnamnet som länk, när måttet har en adress. */
-const link = (url, text) => el("a", { href: url, rel: "noopener" }, text);
+const link = (url, text, title) => el("a", title ? { href: url, rel: "noopener", title } : { href: url, rel: "noopener" }, text);
 const linked = (text, measure) => {
   const at = measure.app_url ? text.indexOf(measure.app) : -1;
   return at < 0 ? [text] : [text.slice(0, at), link(measure.app_url, measure.app), text.slice(at + measure.app.length)];
@@ -72,7 +72,7 @@ function row(model, maxima) {
   const tr = el("tr", {}, el("td", { class: "model" },
     el("strong", {}, model.name),
     el("div", { class: "meta" },
-      el("span", {}, model.provider_name),
+      el("span", {}, model.pricing_url ? link(model.pricing_url, model.provider_name, `${model.provider_name}s egen prissida`) : model.provider_name),
       el("span", {}, className),
       model.mine ? el("span", { class: "mine" }, model.mine.url ? link(model.mine.url, model.mine.label) : model.mine.label) : null,
       isNew ? el("span", { class: "new" }, "Ny") : null)));
@@ -198,6 +198,11 @@ async function start() {
     $("#status").textContent = "Prisuppgifterna kunde inte läsas. Ladda om sidan, eller försök igen senare.";
     throw error;
   }
+  const own = $("#ownpages");
+  (data.providers || []).filter((p) => p.pricing_url).forEach((p, i) => {
+    if (i) own.append(", ");
+    own.append(link(p.pricing_url, p.name));
+  });
   // Utan historik visas tabellen ändå, bara utan förändringar.
   const history = await load("data/history.json").catch(() => ({}));
   const earlier = Object.keys(history).filter((d) => d < data.date).sort();

@@ -1,12 +1,12 @@
 {
   "providers": [
-    {"id": "anthropic", "name": "Anthropic", "litellm": "anthropic"},
-    {"id": "openai", "name": "OpenAI", "litellm": "openai"},
-    {"id": "google", "name": "Google", "litellm": "gemini"},
-    {"id": "x-ai", "name": "xAI", "litellm": "xai"},
-    {"id": "mistralai", "name": "Mistral", "litellm": "mistral"},
-    {"id": "deepseek", "name": "DeepSeek", "litellm": "deepseek"},
-    {"id": "qwen", "name": "Qwen", "litellm": "qwen"}
+    {"id": "anthropic", "name": "Anthropic", "litellm": "anthropic", "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing"},
+    {"id": "openai", "name": "OpenAI", "litellm": "openai", "pricing_url": "https://developers.openai.com/api/docs/pricing"},
+    {"id": "google", "name": "Google", "litellm": "gemini", "pricing_url": "https://aistudio.google.com/docs/pricing"},
+    {"id": "x-ai", "name": "xAI", "litellm": "xai", "pricing_url": "https://docs.grok.com/developers/models"},
+    {"id": "mistralai", "name": "Mistral", "litellm": "mistral", "pricing_url": "https://docs.mistral.ai/inference/pricing"},
+    {"id": "deepseek", "name": "DeepSeek", "litellm": "deepseek", "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing/"},
+    {"id": "qwen", "name": "Qwen", "litellm": "qwen", "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"}
   ],
   "exclude": ["cyber", "guard", "image", "banana", "lyria", "voxtral", "codestral", "pixtral", "omni", "-exp", "multi-agent", "mythos", "chat-latest"],
   "dated_suffix": "-(\\d{8}|\\d{2}-\\d{2}|\\d{4})$",
