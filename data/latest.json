@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T14:11:23+00:00",
+ "generated_at": "2026-12-23T14:21:14+00:00",
  "date": "2026-12-23",
  "fx": {
   "usd_sek": 10.529,
@@ -33,6 +33,20 @@
   {
    "name": "Qwen",
    "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+  }
+ ],
+ "local_cases": [
+  {
+   "id": "6",
+   "name": "6 GB grafikminne",
+   "vram_gb": 6,
+   "ram_gb": 32
+  },
+  {
+   "id": "16",
+   "name": "16 GB grafikminne",
+   "vram_gb": 16,
+   "ram_gb": 32
   }
  ],
  "classes": [
@@ -175,7 +189,9 @@
    "context_length": 1000000,
    "image": true,
    "created": 1794253781,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "anthropic/claude-opus-5.6",
@@ -202,7 +218,9 @@
    "context_length": 1000000,
    "image": true,
    "created": 1797877359,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "anthropic/claude-sonnet-5.6",
@@ -229,10 +247,12 @@
    "context_length": 1000000,
    "image": true,
    "created": 1797877358,
+   "hf_id": "",
    "mine": {
     "label": "Rescribe kör denna",
     "url": ""
-   }
+   },
+   "local": null
   },
   {
    "id": "anthropic/claude-haiku-5.5",
@@ -267,10 +287,12 @@
    "context_length": 1000000,
    "image": true,
    "created": 1791397883,
+   "hf_id": "",
    "mine": {
     "label": "Rescribe kör denna",
     "url": ""
-   }
+   },
+   "local": null
   },
   {
    "id": "openai/gpt-6.3-astra",
@@ -305,7 +327,9 @@
    "context_length": 1050000,
    "image": true,
    "created": 1796996550,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "openai/gpt-6.2-sol",
@@ -340,7 +364,9 @@
    "context_length": 1050000,
    "image": true,
    "created": 1794938371,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "openai/gpt-6.1-terra",
@@ -375,7 +401,9 @@
    "context_length": 1050000,
    "image": true,
    "created": 1793038409,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "openai/gpt-6-luna",
@@ -410,7 +438,9 @@
    "context_length": 1050000,
    "image": true,
    "created": 1790100786,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "google/gemini-4-argon",
@@ -437,7 +467,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1791907477,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "google/gemini-4-carbon",
@@ -464,7 +496,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1794326871,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "google/gemini-4-neon",
@@ -491,7 +525,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1795006977,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "google/gemini-4-hydrogen",
@@ -518,7 +554,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1794506460,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "google/gemini-helium",
@@ -545,7 +583,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1797612338,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "google/gemini-3.8-flash",
@@ -572,7 +612,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1788362056,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "google/gemini-3.5-flash-lite",
@@ -599,7 +641,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1784646726,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "x-ai/grok-4.7",
@@ -634,7 +678,9 @@
    "context_length": 500000,
    "image": true,
    "created": 1790007541,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "x-ai/grok-4.3",
@@ -669,7 +715,9 @@
    "context_length": 1000000,
    "image": true,
    "created": 1777591821,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "mistralai/mistral-medium-3-5",
@@ -696,7 +744,9 @@
    "context_length": 262144,
    "image": true,
    "created": 1777570439,
-   "mine": null
+   "hf_id": "mistralai/Mistral-Medium-3.5-128B",
+   "mine": null,
+   "local": null
   },
   {
    "id": "mistralai/mistral-large-4-0",
@@ -723,7 +773,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1791294122,
-   "mine": null
+   "hf_id": "mistralai/Mistral-Large-4-1T-A52B",
+   "mine": null,
+   "local": null
   },
   {
    "id": "mistralai/mistral-5-flash",
@@ -750,7 +802,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1797522689,
-   "mine": null
+   "hf_id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "mine": null,
+   "local": null
   },
   {
    "id": "mistralai/mistral-small-2603",
@@ -777,10 +831,12 @@
    "context_length": 262144,
    "image": true,
    "created": 1773695685,
+   "hf_id": "mistralai/Mistral-Small-4-119B-2603",
    "mine": {
     "label": "Colophon kör denna",
     "url": "https://github.com/cgillinger/colophon"
-   }
+   },
+   "local": null
   },
   {
    "id": "mistralai/mistral-5-nano",
@@ -807,7 +863,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1797522689,
-   "mine": null
+   "hf_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "mine": null,
+   "local": null
   },
   {
    "id": "deepseek/deepseek-v4-pro",
@@ -834,7 +892,9 @@
    "context_length": 1048576,
    "image": false,
    "created": 1777000679,
-   "mine": null
+   "hf_id": "deepseek-ai/DeepSeek-V4-Pro",
+   "mine": null,
+   "local": null
   },
   {
    "id": "deepseek/deepseek-v4.1-flash",
@@ -858,7 +918,9 @@
    "context_length": 1048576,
    "image": true,
    "created": 1789021285,
-   "mine": null
+   "hf_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+   "mine": null,
+   "local": null
   },
   {
    "id": "qwen/qwen3.8-max-prime",
@@ -882,7 +944,9 @@
    "context_length": 1000000,
    "image": true,
    "created": 1790191228,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "qwen/qwen3.8-2.4t-a95b",
@@ -906,7 +970,9 @@
    "context_length": 1000000,
    "image": false,
    "created": 1786551702,
-   "mine": null
+   "hf_id": "Qwen/Qwen3.8-2.4T-A95B",
+   "mine": null,
+   "local": null
   },
   {
    "id": "qwen/qwen4-max",
@@ -930,7 +996,9 @@
    "context_length": 1000000,
    "image": true,
    "created": 1794795526,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "qwen/qwen3.8-27b",
@@ -954,7 +1022,17 @@
    "context_length": 1024000,
    "image": true,
    "created": 1786722910,
-   "mine": null
+   "hf_id": "Qwen/Qwen3.8-27B",
+   "mine": null,
+   "local": {
+    "billions": 27.0,
+    "active": null,
+    "size_gb": 16,
+    "cases": {
+     "6": "langsamt",
+     "16": "bra"
+    }
+   }
   },
   {
    "id": "qwen/qwen3.8-flash",
@@ -978,7 +1056,9 @@
    "context_length": 1000000,
    "image": true,
    "created": 1787773060,
-   "mine": null
+   "hf_id": "",
+   "mine": null,
+   "local": null
   },
   {
    "id": "qwen/qwen4-35b-a3b",
@@ -1002,7 +1082,17 @@
    "context_length": 1048576,
    "image": true,
    "created": 1796350868,
-   "mine": null
+   "hf_id": "Qwen/Qwen4-35B-A3B",
+   "mine": null,
+   "local": {
+    "billions": 35.0,
+    "active": 3.0,
+    "size_gb": 21,
+    "cases": {
+     "6": "bra",
+     "16": "bra"
+    }
+   }
   }
  ]
 }

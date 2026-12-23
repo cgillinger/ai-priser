@@ -67,3 +67,5 @@ footer { margin-top: 2.5rem; border-top: 2px solid var(--ink); }
   td:not(.model) > * { grid-column: 2; justify-self: end; }
   .bar { min-width: 2px; }
 }
+
+.local { color: var(--accent); font-size: .8rem; margin-top: .15rem; }

@@ -66,6 +66,18 @@ function changes(model) {
   return lines;
 }
 
+// Markering för modeller som går att köra på en egen speldator, per datorfall.
+function localNote(model) {
+  if (!model.local) return null;
+  const names = (verdict) => (data.local_cases || [])
+    .filter((c) => model.local.cases[c.id] === verdict).map((c) => `${c.vram_gb} GB`).join(" och ");
+  const good = names("bra");
+  const slow = names("langsamt");
+  const text = [good ? `med ${good} grafikminne` : "", slow ? `långsamt med ${slow}` : ""].filter(Boolean).join(", ");
+  const title = `Öppna vikter, ungefär ${model.local.size_gb} GB nedkomprimerad. Bedömning efter tumregel, se metodnoten.`;
+  return el("div", { class: "local", title }, `Går att köra hemma: ${text}`);
+}
+
 function row(model, maxima) {
   const isNew = previous && !previous.models[model.id];
   const className = data.classes.find((c) => c.id === model.class).name;
@@ -75,7 +87,8 @@ function row(model, maxima) {
       el("span", {}, model.pricing_url ? link(model.pricing_url, model.provider_name, `${model.provider_name}s egen prissida`) : model.provider_name),
       el("span", {}, className),
       model.mine ? el("span", { class: "mine" }, model.mine.url ? link(model.mine.url, model.mine.label) : model.mine.label) : null,
-      isNew ? el("span", { class: "new" }, "Ny") : null)));
+      isNew ? el("span", { class: "new" }, "Ny") : null),
+    localNote(model)));
 
   measures.forEach((measure) => {
     const td = el("td", { "data-label": measure.short, class: measure.start ? "groupstart" : "" });

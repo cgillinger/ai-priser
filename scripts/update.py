@@ -106,6 +106,7 @@ def candidates(openrouter, litellm, config):
             "context_length": model.get("context_length") or 0,
             "image": "image" in model.get("architecture", {}).get("input_modalities", []),
             "created": model.get("created") or 0,
+            "hf_id": model.get("hugging_face_id") or "",
             "mine": None,
         })
     return result
@@ -153,6 +154,46 @@ def select(models, config):
     return sorted(chosen.values(), key=lambda m: (order.index(m["provider"]), -m["price"][1], m["id"]))
 
 
+def parameters(model):
+    """Modellens storlek i miljarder parametrar (totalt, aktiva). None om den inte går att få fram.
+
+    Namnet går först (t.ex. 35B-A3B = 35 miljarder varav 3 aktiva åt gången); annars Hugging Faces uppgift.
+    """
+    name = model["hf_id"].split("/")[-1]
+    active = re.search(r"(?<![0-9A-Za-z.])A(\d+(?:\.\d+)?)B(?![A-Za-z])", name)
+    total = re.search(r"(?<![0-9A-Za-z.])(\d+(?:\.\d+)?)([BT])(?![A-Za-z])", name)
+    if total:
+        billions = float(total.group(1)) * (1000 if total.group(2) == "T" else 1)
+    else:
+        try:
+            billions = fetch(f"https://huggingface.co/api/models/{model['hf_id']}")["safetensors"]["total"] / 1e9
+        except Exception:  # storleken är en bonusuppgift; saknas den visas ingen markering
+            return None, None
+    return billions, float(active.group(1)) if active else None
+
+
+def local_fit(model, rules):
+    """Bedömer om modellen går att köra hemma, per datorfall: "bra", "langsamt" eller None."""
+    if not model["hf_id"]:
+        return None
+    billions, active = parameters(model)
+    if not billions:
+        return None
+    size = billions * rules["gb_per_billion"]  # ungefärlig storlek nedkomprimerad till 4 bitar
+    verdicts = {}
+    for case in rules["cases"]:
+        gpu = max(case["vram_gb"] - rules["vram_reserve_gb"], 0)
+        if size > gpu + case["ram_gb"] * rules["ram_usable_fraction"]:
+            verdicts[case["id"]] = None
+        elif gpu / size >= rules["fast_gpu_fraction"] or (active and active <= rules["fast_active_billion"]):
+            verdicts[case["id"]] = "bra"
+        else:
+            verdicts[case["id"]] = "langsamt"
+    if not any(verdicts.values()):
+        return None
+    return {"billions": round(billions, 1), "active": active, "size_gb": round(size), "cases": verdicts}
+
+
 def write_json(path, data, **options):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(data, ensure_ascii=False, **options) + "\n", encoding="utf-8")
@@ -171,6 +212,8 @@ def main():
         sys.exit(f"Ogiltig växelkurs: {rate!r}")
 
     models = select(candidates(openrouter, litellm, config), config)
+    for model in models:
+        model["local"] = local_fit(model, config["local"])
     missing = {p["id"] for p in config["providers"]} - {m["provider"] for m in models}
     if missing:
         sys.exit(f"Inga modeller för: {', '.join(sorted(missing))}. Inget skrivet.")
@@ -188,6 +231,7 @@ def main():
         "date": today,
         "fx": {"usd_sek": rate, "date": fx.get("date")},
         "providers": [{"name": p["name"], "pricing_url": p.get("pricing_url", "")} for p in config["providers"]],
+        "local_cases": config["local"]["cases"],
         "classes": config["classes"],
         "measure_groups": config["measure_groups"],
         "default_sort": config["default_sort"],

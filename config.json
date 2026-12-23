@@ -17,6 +17,17 @@
     {"id": "latt", "name": "Lätt", "min_output_usd": 0}
   ],
   "family_max_age_days": 180,
+  "local": {
+    "gb_per_billion": 0.6,
+    "vram_reserve_gb": 1.5,
+    "ram_usable_fraction": 0.6,
+    "fast_gpu_fraction": 0.7,
+    "fast_active_billion": 5,
+    "cases": [
+      {"id": "6", "name": "6 GB grafikminne", "vram_gb": 6, "ram_gb": 32},
+      {"id": "16", "name": "16 GB grafikminne", "vram_gb": 16, "ram_gb": 32}
+    ]
+  },
   "always_include": [],
   "mine": [
     {"pattern": "mistral-small", "label": "Colophon kör denna", "url": "https://github.com/cgillinger/colophon"},
