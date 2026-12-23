@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T13:46:34+00:00",
+ "generated_at": "2026-12-23T13:48:29+00:00",
  "date": "2026-12-23",
  "fx": {
   "usd_sek": 10.529,
@@ -65,8 +65,9 @@
      "out": 800,
      "unit": "kr",
      "min_context": 160000,
+     "single_request": true,
      "help": "Modellen läser en hel roman och skriver en sida om den.",
-     "basis": "Uppskattning: 150 000 tokens in och 800 ut. Kräver ett kontextfönster på minst 160 000 tokens."
+     "basis": "Uppskattning: 150 000 tokens in och 800 ut. Kräver ett kontextfönster på minst 160 000 tokens. Vissa modeller tar mer betalt för så stora frågor; det är inräknat."
     }
    ]
   },
@@ -139,6 +140,7 @@
     40.0
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1000000,
    "image": true,
    "created": 1794253781,
@@ -164,6 +166,7 @@
     20.0
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1000000,
    "image": true,
    "created": 1797877359,
@@ -189,6 +192,7 @@
     10.0
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1000000,
    "image": true,
    "created": 1797877358,
@@ -217,6 +221,15 @@
     0.5
    ],
    "differs": false,
+   "tiers": [
+    {
+     "above": 100000,
+     "price": [
+      0.5,
+      2.5
+     ]
+    }
+   ],
    "context_length": 1000000,
    "image": true,
    "created": 1791397883,
@@ -245,6 +258,15 @@
     40.0
    ],
    "differs": false,
+   "tiers": [
+    {
+     "above": 272000,
+     "price": [
+      16.0,
+      60.0
+     ]
+    }
+   ],
    "context_length": 1050000,
    "image": true,
    "created": 1796996550,
@@ -270,6 +292,15 @@
     10.0
    ],
    "differs": false,
+   "tiers": [
+    {
+     "above": 272000,
+     "price": [
+      4.0,
+      15.0
+     ]
+    }
+   ],
    "context_length": 1050000,
    "image": true,
    "created": 1794938371,
@@ -295,6 +326,15 @@
     5.0
    ],
    "differs": false,
+   "tiers": [
+    {
+     "above": 272000,
+     "price": [
+      2.0,
+      7.5
+     ]
+    }
+   ],
    "context_length": 1050000,
    "image": true,
    "created": 1793038409,
@@ -320,6 +360,15 @@
     0.5
    ],
    "differs": false,
+   "tiers": [
+    {
+     "above": 272000,
+     "price": [
+      0.2,
+      0.75
+     ]
+    }
+   ],
    "context_length": 1050000,
    "image": true,
    "created": 1790100786,
@@ -345,6 +394,7 @@
     20.0
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1791907477,
@@ -370,6 +420,7 @@
     20.0
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1794326871,
@@ -395,6 +446,7 @@
     15.0
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1795006977,
@@ -420,6 +472,7 @@
     7.5
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1794506460,
@@ -445,6 +498,7 @@
     7.5
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1797612338,
@@ -470,6 +524,7 @@
     3.75
    ],
    "differs": true,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1788362056,
@@ -495,6 +550,7 @@
     2.5
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1784646726,
@@ -520,6 +576,15 @@
     6.0
    ],
    "differs": false,
+   "tiers": [
+    {
+     "above": 200000,
+     "price": [
+      4.0,
+      12.0
+     ]
+    }
+   ],
    "context_length": 500000,
    "image": true,
    "created": 1790007541,
@@ -545,6 +610,15 @@
     2.5
    ],
    "differs": false,
+   "tiers": [
+    {
+     "above": 200000,
+     "price": [
+      2.5,
+      5.0
+     ]
+    }
+   ],
    "context_length": 1000000,
    "image": true,
    "created": 1777591821,
@@ -570,6 +644,7 @@
     7.5
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 262144,
    "image": true,
    "created": 1777570439,
@@ -595,6 +670,7 @@
     2.1
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1791294122,
@@ -620,6 +696,7 @@
     0.6
    ],
    "differs": true,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1797522689,
@@ -645,6 +722,7 @@
     0.6
    ],
    "differs": false,
+   "tiers": [],
    "context_length": 262144,
    "image": true,
    "created": 1773695685,
@@ -673,6 +751,7 @@
     0.3
    ],
    "differs": true,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1797522689,
@@ -698,6 +777,7 @@
     3.96
    ],
    "differs": true,
+   "tiers": [],
    "context_length": 1048576,
    "image": false,
    "created": 1777000679,
@@ -720,6 +800,7 @@
    ],
    "litellm": null,
    "differs": false,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1789021285,
@@ -742,6 +823,7 @@
    ],
    "litellm": null,
    "differs": false,
+   "tiers": [],
    "context_length": 1000000,
    "image": true,
    "created": 1790191228,
@@ -764,6 +846,7 @@
    ],
    "litellm": null,
    "differs": false,
+   "tiers": [],
    "context_length": 1000000,
    "image": false,
    "created": 1786551702,
@@ -786,6 +869,7 @@
    ],
    "litellm": null,
    "differs": false,
+   "tiers": [],
    "context_length": 1000000,
    "image": true,
    "created": 1794795526,
@@ -808,6 +892,7 @@
    ],
    "litellm": null,
    "differs": false,
+   "tiers": [],
    "context_length": 1024000,
    "image": true,
    "created": 1786722910,
@@ -830,6 +915,7 @@
    ],
    "litellm": null,
    "differs": false,
+   "tiers": [],
    "context_length": 1000000,
    "image": true,
    "created": 1787773060,
@@ -852,6 +938,7 @@
    ],
    "litellm": null,
    "differs": false,
+   "tiers": [],
    "context_length": 1048576,
    "image": true,
    "created": 1796350868,

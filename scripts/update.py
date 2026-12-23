@@ -40,8 +40,22 @@ def litellm_price(name, prefix, table):
             price_in = per_million(entry.get("input_cost_per_token"))
             price_out = per_million(entry.get("output_cost_per_token"))
             if price_in and price_out:  # nollpriser räknas som att modellen saknas
-                return price_in, price_out
-    return None
+                return (price_in, price_out), tiers(entry)
+    return None, []
+
+
+def tiers(entry):
+    """Högre pris när en enskild fråga är större än ett visst antal tokens."""
+    found = []
+    for key, value in entry.items():
+        match = re.fullmatch(r"input_cost_per_token_above_(\d+)k_tokens", key)
+        if not match:
+            continue
+        price_in = per_million(value)
+        price_out = per_million(entry.get(f"output_cost_per_token_above_{match.group(1)}k_tokens"))
+        if price_in and price_out:
+            found.append({"above": int(match.group(1)) * 1000, "price": [price_in, price_out]})
+    return sorted(found, key=lambda t: t["above"])
 
 
 def candidates(openrouter, litellm, config):
@@ -71,7 +85,7 @@ def candidates(openrouter, litellm, config):
         if any(model_id.endswith(s) and (base := usable.get(model_id[:-len(s)])) and base[3] == or_price
                for s in config["same_price_variants"]):
             continue
-        list_price = litellm_price(name, providers[provider]["litellm"], litellm)
+        list_price, price_tiers = litellm_price(name, providers[provider]["litellm"], litellm)
         price = list_price or or_price
         differs = bool(list_price) and any(
             abs(a - b) / b > config["diff_threshold"] for a, b in zip(or_price, list_price))
@@ -87,6 +101,7 @@ def candidates(openrouter, litellm, config):
             "openrouter": list(or_price),
             "litellm": list(list_price) if list_price else None,
             "differs": differs,
+            "tiers": price_tiers,
             "context_length": model.get("context_length") or 0,
             "image": "image" in model.get("architecture", {}).get("input_modalities", []),
             "created": model.get("created") or 0,

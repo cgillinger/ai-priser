@@ -28,7 +28,12 @@ function cost(model, measure) {
   if (measure.min_context && model.context_length < measure.min_context) {
     return { why: `Kontextfönstret är för litet (${two.format(model.context_length)} tokens).` };
   }
-  return { kr: (measure.in * model.price[0] + measure.out * model.price[1]) / 1e6 * data.fx.usd_sek };
+  // En enda stor fråga kan hamna i en dyrare pristrappa.
+  let price = model.price;
+  if (measure.single_request) {
+    for (const tier of model.tiers || []) if (measure.in > tier.above) price = tier.price;
+  }
+  return { kr: (measure.in * price[0] + measure.out * price[1]) / 1e6 * data.fx.usd_sek };
 }
 
 function sortValue(model, key) {

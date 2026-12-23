@@ -36,8 +36,8 @@
          "help": "Modellen skriver 1 000 sidor text. Frågan räknas inte med.", "basis": "Antagande: 800 tokens per sida."},
         {"id": "chatt", "name": "En vanlig chattfråga med svar", "short": "Chattfrågor per krona", "in": 200, "out": 400, "unit": "per_krona",
          "help": "Hur många frågor med svar du får för en krona.", "basis": "Antagande: 200 tokens in och 400 ut."},
-        {"id": "roman", "name": "En hel roman in, en sidas sammanfattning ut", "short": "Sammanfatta en roman", "in": 150000, "out": 800, "unit": "kr", "min_context": 160000,
-         "help": "Modellen läser en hel roman och skriver en sida om den.", "basis": "Uppskattning: 150 000 tokens in och 800 ut. Kräver ett kontextfönster på minst 160 000 tokens."}
+        {"id": "roman", "name": "En hel roman in, en sidas sammanfattning ut", "short": "Sammanfatta en roman", "in": 150000, "out": 800, "unit": "kr", "min_context": 160000, "single_request": true,
+         "help": "Modellen läser en hel roman och skriver en sida om den.", "basis": "Uppskattning: 150 000 tokens in och 800 ut. Kräver ett kontextfönster på minst 160 000 tokens. Vissa modeller tar mer betalt för så stora frågor; det är inräknat."}
       ]
     },
     {
