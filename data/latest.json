@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T14:21:14+00:00",
+ "generated_at": "2026-12-23T14:31:26+00:00",
  "date": "2026-12-23",
  "fx": {
   "usd_sek": 10.529,
@@ -807,38 +807,6 @@
    "local": null
   },
   {
-   "id": "mistralai/mistral-small-2603",
-   "provider": "mistralai",
-   "provider_name": "Mistral",
-   "pricing_url": "https://docs.mistral.ai/inference/pricing",
-   "name": "Mistral Small 4",
-   "class": "latt",
-   "price": [
-    0.15,
-    0.6
-   ],
-   "source": "litellm",
-   "openrouter": [
-    0.15,
-    0.6
-   ],
-   "litellm": [
-    0.15,
-    0.6
-   ],
-   "differs": false,
-   "tiers": [],
-   "context_length": 262144,
-   "image": true,
-   "created": 1773695685,
-   "hf_id": "mistralai/Mistral-Small-4-119B-2603",
-   "mine": {
-    "label": "Colophon kör denna",
-    "url": "https://github.com/cgillinger/colophon"
-   },
-   "local": null
-  },
-  {
    "id": "mistralai/mistral-5-nano",
    "provider": "mistralai",
    "provider_name": "Mistral",
@@ -866,6 +834,46 @@
    "hf_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
    "mine": null,
    "local": null
+  },
+  {
+   "id": "mistralai/ministral-14b-2512",
+   "provider": "mistralai",
+   "provider_name": "Mistral",
+   "pricing_url": "https://docs.mistral.ai/inference/pricing",
+   "name": "Ministral 3 14B 2512",
+   "class": "latt",
+   "price": [
+    0.2,
+    0.2
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.2,
+    0.2
+   ],
+   "litellm": [
+    0.2,
+    0.2
+   ],
+   "differs": false,
+   "tiers": [],
+   "context_length": 262144,
+   "image": true,
+   "created": 1764681735,
+   "hf_id": "mistralai/Ministral-3-14B-Instruct-2512",
+   "mine": {
+    "label": "Colophon kör denna",
+    "url": "https://github.com/cgillinger/colophon"
+   },
+   "local": {
+    "billions": 14.0,
+    "active": null,
+    "size_gb": 8,
+    "cases": {
+     "6": "langsamt",
+     "16": "bra"
+    }
+   }
   },
   {
    "id": "deepseek/deepseek-v4-pro",

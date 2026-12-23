@@ -30,7 +30,7 @@
   },
   "always_include": [],
   "mine": [
-    {"pattern": "mistral-small", "label": "Colophon kör denna", "url": "https://github.com/cgillinger/colophon"},
+    {"pattern": "ministral-14b", "label": "Colophon kör denna", "url": "https://github.com/cgillinger/colophon"},
     {"pattern": "claude-sonnet", "label": "Rescribe kör denna"},
     {"pattern": "claude-haiku", "label": "Rescribe kör denna"}
   ],
