@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Hämtar modellpriser och växelkurs och skriver data/latest.json och data/history.json."""
+import datetime
+import json
+import math
+import os
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OPENROUTER = "https://openrouter.ai/api/v1/models"
+LITELLM = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
+FX = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=SEK"
+DATE_SUFFIX = re.compile(r"-(\d{8}|\d{2}-\d{2}|\d{4})$")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "ai-priser/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as response:
+        return json.load(response)
+
+
+def per_million(value):
+    """Pris per token -> USD per miljon tokens. None om priset saknas eller är ogiltigt."""
+    try:
+        price = round(float(value) * 1e6, 6)
+    except (TypeError, ValueError):
+        return None
+    return price if math.isfinite(price) and price >= 0 else None
+
+
+def litellm_price(name, prefix, table):
+    variants = [name, name.replace(".", "-"), re.sub(r"(?<=\d)-(?=\d)", ".", name)]
+    for variant in variants:
+        for key in (f"{prefix}/{variant}", variant):
+            entry = table.get(key)
+            if not isinstance(entry, dict):
+                continue
+            price_in = per_million(entry.get("input_cost_per_token"))
+            price_out = per_million(entry.get("output_cost_per_token"))
+            if price_in and price_out:  # nollpriser räknas som att modellen saknas
+                return price_in, price_out
+    return None
+
+
+def candidates(openrouter, litellm, config):
+    providers = {p["id"]: p for p in config["providers"]}
+    usable = {}
+    for model in openrouter:
+        model_id = model["id"]
+        provider, _, name = model_id.partition("/")
+        if provider not in providers or ":" in model_id or model_id.startswith("~"):
+            continue
+        if model.get("architecture", {}).get("output_modalities") != ["text"]:
+            continue
+        price_in = per_million(model.get("pricing", {}).get("prompt"))
+        price_out = per_million(model.get("pricing", {}).get("completion"))
+        if not price_in or not price_out:
+            continue
+        usable[model_id] = (model, provider, name, (price_in, price_out))
+
+    result = []
+    for model_id, (model, provider, name, or_price) in usable.items():
+        if any(pattern in model_id for pattern in config["exclude"]):
+            continue
+        undated = DATE_SUFFIX.sub("", model_id)
+        if undated != model_id and undated in usable:
+            continue
+        if model_id.endswith("-pro"):
+            base = usable.get(model_id[:-4])
+            if base and base[3] == or_price:
+                continue
+        list_price = litellm_price(name, providers[provider]["litellm"], litellm)
+        price = list_price or or_price
+        differs = bool(list_price) and any(
+            abs(a - b) / b > config["diff_threshold"] for a, b in zip(or_price, list_price))
+        display = model.get("name") or name
+        result.append({
+            "id": model_id,
+            "provider": provider,
+            "provider_name": providers[provider]["name"],
+            "name": display.split(": ", 1)[-1],
+            "class": next(c["id"] for c in config["classes"] if price[1] >= c["min_output_usd"]),
+            "price": list(price),
+            "source": "litellm" if list_price else "openrouter",
+            "openrouter": list(or_price),
+            "litellm": list(list_price) if list_price else None,
+            "differs": differs,
+            "context_length": model.get("context_length") or 0,
+            "image": "image" in model.get("architecture", {}).get("input_modalities", []),
+            "created": model.get("created") or 0,
+            "mine": None,
+        })
+    return result
+
+
+def select(models, config):
+    newest_first = sorted(models, key=lambda m: (m["created"], m["id"]), reverse=True)
+    chosen = {}
+    seen_classes = set()
+    for model in newest_first:
+        key = (model["provider"], model["class"])
+        if key not in seen_classes:
+            seen_classes.add(key)
+            chosen[model["id"]] = model
+    for rule in config["mine"]:
+        match = next((m for m in newest_first if rule["pattern"] in m["id"]), None)
+        if match:
+            match["mine"] = rule["label"]
+            chosen[match["id"]] = match
+    for model in newest_first:
+        if model["id"] in config["always_include"]:
+            chosen[model["id"]] = model
+    order = [p["id"] for p in config["providers"]]
+    return sorted(chosen.values(), key=lambda m: (order.index(m["provider"]), -m["price"][1], m["id"]))
+
+
+def write_json(path, data, **options):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, **options) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def main():
+    config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+
+    # Allt hämtas och kontrolleras innan något skrivs: ett fel lämnar gårdagens data orörda.
+    openrouter = fetch(OPENROUTER)["data"]
+    litellm = fetch(LITELLM)
+    fx = fetch(FX)
+    rate = fx["rates"]["SEK"]
+    if not isinstance(rate, (int, float)) or not rate > 0:
+        sys.exit(f"Ogiltig växelkurs: {rate!r}")
+
+    models = select(candidates(openrouter, litellm, config), config)
+    missing = {p["id"] for p in config["providers"]} - {m["provider"] for m in models}
+    if missing:
+        sys.exit(f"Inga modeller för: {', '.join(sorted(missing))}. Inget skrivet.")
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+    today = now.date().isoformat()
+    data_dir = ROOT / "data"
+    data_dir.mkdir(exist_ok=True)
+    history_path = data_dir / "history.json"
+    history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {}
+    history[today] = {"sek": rate, "models": {m["id"]: m["price"] for m in models}}
+
+    latest = {
+        "generated_at": now.isoformat(timespec="seconds"),
+        "date": today,
+        "fx": {"usd_sek": rate, "date": fx.get("date")},
+        "classes": config["classes"],
+        "measure_groups": config["measure_groups"],
+        "default_sort": config["default_sort"],
+        "models": models,
+    }
+    write_json(history_path, dict(sorted(history.items())), separators=(",", ":"))
+    write_json(data_dir / "latest.json", latest, indent=1)
+    print(f"{len(models)} modeller, kurs {rate}, {sum(m['differs'] for m in models)} där källorna skiljer sig")
+
+
+if __name__ == "__main__":
+    main()

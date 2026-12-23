@@ -1,0 +1,555 @@
+{
+ "generated_at": "2026-12-23T13:40:21+00:00",
+ "date": "2026-12-23",
+ "fx": {
+  "usd_sek": 10.529,
+  "date": "2026-12-22"
+ },
+ "classes": [
+  {
+   "id": "topp",
+   "name": "Topp",
+   "min_output_usd": 15
+  },
+  {
+   "id": "mellan",
+   "name": "Mellan",
+   "min_output_usd": 3
+  },
+  {
+   "id": "latt",
+   "name": "Lätt",
+   "min_output_usd": 0
+  }
+ ],
+ "measure_groups": [
+  {
+   "name": "Allmänna mått",
+   "intro": "Vardagliga uppgifter med antagna textmängder.",
+   "measures": [
+    {
+     "id": "las1000",
+     "name": "Läsa 1 000 A4-sidor text",
+     "short": "Läsa 1 000 sidor",
+     "in": 800000,
+     "out": 0,
+     "unit": "kr",
+     "help": "Modellen tar emot 1 000 sidor text. Svaret räknas inte med.",
+     "basis": "Antagande: 800 tokens per sida."
+    },
+    {
+     "id": "skriv1000",
+     "name": "Skriva 1 000 A4-sidor text",
+     "short": "Skriva 1 000 sidor",
+     "in": 0,
+     "out": 800000,
+     "unit": "kr",
+     "help": "Modellen skriver 1 000 sidor text. Frågan räknas inte med.",
+     "basis": "Antagande: 800 tokens per sida."
+    },
+    {
+     "id": "chatt",
+     "name": "En vanlig chattfråga med svar",
+     "short": "Chattfrågor per krona",
+     "in": 200,
+     "out": 400,
+     "unit": "per_krona",
+     "help": "Hur många frågor med svar du får för en krona.",
+     "basis": "Antagande: 200 tokens in och 400 ut."
+    },
+    {
+     "id": "roman",
+     "name": "En hel roman in, en sidas sammanfattning ut",
+     "short": "Sammanfatta en roman",
+     "in": 150000,
+     "out": 800,
+     "unit": "kr",
+     "min_context": 160000,
+     "help": "Modellen läser en hel roman och skriver en sida om den.",
+     "basis": "Uppskattning: 150 000 tokens in och 800 ut. Kräver ett kontextfönster på minst 160 000 tokens."
+    }
+   ]
+  },
+  {
+   "name": "Uppmätt i riktiga appar",
+   "intro": "Colophon är ett e-boksbibliotek. Rescribe är ett verktyg som gör inskannade boksidor till text.",
+   "measures": [
+    {
+     "id": "ordforklaring",
+     "name": "Ordförklaring i Colophons läsare",
+     "short": "Ordförklaringar per krona",
+     "in": 124,
+     "out": 115,
+     "unit": "per_krona",
+     "help": "Läsaren markerar ett ord och får det förklarat i sitt sammanhang.",
+     "basis": "Uppmätt: 124 tokens in och 115 ut."
+    },
+    {
+     "id": "metadata",
+     "name": "Metadataförslag för en bok i Colophon",
+     "short": "Bokmetadata per krona",
+     "in": 783,
+     "out": 435,
+     "unit": "per_krona",
+     "help": "AI föreslår serie, ämnen med mera för en bok.",
+     "basis": "Uppmätt: 783 tokens in och 435 ut."
+    },
+    {
+     "id": "rescribe",
+     "name": "Rescribe läser en bok på 300 sidor",
+     "short": "Skriva av en inskannad bok",
+     "in": 813000,
+     "out": 280800,
+     "unit": "kr",
+     "image": true,
+     "help": "AI läser varje sidbild och skriver av den. Direktpris; köläge kostar hälften.",
+     "basis": "Uppmätt: 2 710 tokens in och 936 ut per sida, gånger 300. Kräver bildinmatning."
+    }
+   ]
+  }
+ ],
+ "default_sort": "las1000",
+ "models": [
+  {
+   "id": "anthropic/claude-opus-5.6",
+   "provider": "anthropic",
+   "provider_name": "Anthropic",
+   "name": "Claude Opus 5.6",
+   "class": "topp",
+   "price": [
+    4.0,
+    20.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    4.0,
+    20.0
+   ],
+   "litellm": [
+    4.0,
+    20.0
+   ],
+   "differs": false,
+   "context_length": 1000000,
+   "image": true,
+   "created": 1797877359,
+   "mine": null
+  },
+  {
+   "id": "anthropic/claude-sonnet-5.6",
+   "provider": "anthropic",
+   "provider_name": "Anthropic",
+   "name": "Claude Sonnet 5.6",
+   "class": "mellan",
+   "price": [
+    2.0,
+    10.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    2.0,
+    10.0
+   ],
+   "litellm": [
+    2.0,
+    10.0
+   ],
+   "differs": false,
+   "context_length": 1000000,
+   "image": true,
+   "created": 1797877358,
+   "mine": "Rescribe kör denna"
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "provider": "anthropic",
+   "provider_name": "Anthropic",
+   "name": "Claude Haiku 5.5",
+   "class": "latt",
+   "price": [
+    0.1,
+    0.5
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.1,
+    0.5
+   ],
+   "litellm": [
+    0.1,
+    0.5
+   ],
+   "differs": false,
+   "context_length": 1000000,
+   "image": true,
+   "created": 1791397883,
+   "mine": "Rescribe kör denna"
+  },
+  {
+   "id": "openai/gpt-6.3-astra",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "name": "GPT-6.3 Astra",
+   "class": "topp",
+   "price": [
+    8.0,
+    40.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    8.0,
+    40.0
+   ],
+   "litellm": [
+    8.0,
+    40.0
+   ],
+   "differs": false,
+   "context_length": 1050000,
+   "image": true,
+   "created": 1796996550,
+   "mine": null
+  },
+  {
+   "id": "openai/gpt-6.2-sol",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "name": "GPT-6.2 Sol",
+   "class": "mellan",
+   "price": [
+    2.0,
+    10.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    2.0,
+    10.0
+   ],
+   "litellm": [
+    2.0,
+    10.0
+   ],
+   "differs": false,
+   "context_length": 1050000,
+   "image": true,
+   "created": 1794938371,
+   "mine": null
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "name": "GPT-6 Luna",
+   "class": "latt",
+   "price": [
+    0.1,
+    0.5
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.1,
+    0.5
+   ],
+   "litellm": [
+    0.1,
+    0.5
+   ],
+   "differs": false,
+   "context_length": 1050000,
+   "image": true,
+   "created": 1790100786,
+   "mine": null
+  },
+  {
+   "id": "google/gemini-4-neon",
+   "provider": "google",
+   "provider_name": "Google",
+   "name": "Gemini 4 Neon",
+   "class": "topp",
+   "price": [
+    3.0,
+    15.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    3.0,
+    15.0
+   ],
+   "litellm": [
+    3.0,
+    15.0
+   ],
+   "differs": false,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1795006977,
+   "mine": null
+  },
+  {
+   "id": "google/gemini-helium",
+   "provider": "google",
+   "provider_name": "Google",
+   "name": "Gemini Helium",
+   "class": "mellan",
+   "price": [
+    1.5,
+    7.5
+   ],
+   "source": "litellm",
+   "openrouter": [
+    1.5,
+    7.5
+   ],
+   "litellm": [
+    1.5,
+    7.5
+   ],
+   "differs": false,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1797612338,
+   "mine": null
+  },
+  {
+   "id": "google/gemini-3.5-flash-lite",
+   "provider": "google",
+   "provider_name": "Google",
+   "name": "Gemini 3.5 Flash Lite",
+   "class": "latt",
+   "price": [
+    0.3,
+    2.5
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.3,
+    2.5
+   ],
+   "litellm": [
+    0.3,
+    2.5
+   ],
+   "differs": false,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1784646726,
+   "mine": null
+  },
+  {
+   "id": "x-ai/grok-4.7",
+   "provider": "x-ai",
+   "provider_name": "xAI",
+   "name": "Grok 4.7",
+   "class": "mellan",
+   "price": [
+    2.0,
+    6.0
+   ],
+   "source": "litellm",
+   "openrouter": [
+    2.0,
+    6.0
+   ],
+   "litellm": [
+    2.0,
+    6.0
+   ],
+   "differs": false,
+   "context_length": 500000,
+   "image": true,
+   "created": 1790007541,
+   "mine": null
+  },
+  {
+   "id": "x-ai/grok-4.3",
+   "provider": "x-ai",
+   "provider_name": "xAI",
+   "name": "Grok 4.3",
+   "class": "latt",
+   "price": [
+    1.25,
+    2.5
+   ],
+   "source": "litellm",
+   "openrouter": [
+    1.25,
+    2.5
+   ],
+   "litellm": [
+    1.25,
+    2.5
+   ],
+   "differs": false,
+   "context_length": 1000000,
+   "image": true,
+   "created": 1777591821,
+   "mine": null
+  },
+  {
+   "id": "mistralai/mistral-medium-3-5",
+   "provider": "mistralai",
+   "provider_name": "Mistral",
+   "name": "Mistral Medium 3.5",
+   "class": "mellan",
+   "price": [
+    1.5,
+    7.5
+   ],
+   "source": "litellm",
+   "openrouter": [
+    1.5,
+    7.5
+   ],
+   "litellm": [
+    1.5,
+    7.5
+   ],
+   "differs": false,
+   "context_length": 262144,
+   "image": true,
+   "created": 1777570439,
+   "mine": null
+  },
+  {
+   "id": "mistralai/mistral-small-2603",
+   "provider": "mistralai",
+   "provider_name": "Mistral",
+   "name": "Mistral Small 4",
+   "class": "latt",
+   "price": [
+    0.15,
+    0.6
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.15,
+    0.6
+   ],
+   "litellm": [
+    0.15,
+    0.6
+   ],
+   "differs": false,
+   "context_length": 262144,
+   "image": true,
+   "created": 1773695685,
+   "mine": "Colophon kör denna"
+  },
+  {
+   "id": "mistralai/mistral-5-nano",
+   "provider": "mistralai",
+   "provider_name": "Mistral",
+   "name": "Mistral 5 Nano",
+   "class": "latt",
+   "price": [
+    0.105,
+    0.3
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.042,
+    0.12
+   ],
+   "litellm": [
+    0.105,
+    0.3
+   ],
+   "differs": true,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1797522689,
+   "mine": null
+  },
+  {
+   "id": "deepseek/deepseek-v4-pro",
+   "provider": "deepseek",
+   "provider_name": "DeepSeek",
+   "name": "DeepSeek V4 Pro 0423",
+   "class": "mellan",
+   "price": [
+    1.32,
+    3.96
+   ],
+   "source": "litellm",
+   "openrouter": [
+    0.888188,
+    1.5082
+   ],
+   "litellm": [
+    1.32,
+    3.96
+   ],
+   "differs": true,
+   "context_length": 1048576,
+   "image": false,
+   "created": 1777000679,
+   "mine": null
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "provider": "deepseek",
+   "provider_name": "DeepSeek",
+   "name": "DeepSeek V4.1 Flash",
+   "class": "latt",
+   "price": [
+    0.13,
+    0.59
+   ],
+   "source": "openrouter",
+   "openrouter": [
+    0.13,
+    0.59
+   ],
+   "litellm": null,
+   "differs": false,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1789021285,
+   "mine": null
+  },
+  {
+   "id": "qwen/qwen4-max",
+   "provider": "qwen",
+   "provider_name": "Qwen",
+   "name": "Qwen4 Max",
+   "class": "mellan",
+   "price": [
+    1.425,
+    4.275
+   ],
+   "source": "openrouter",
+   "openrouter": [
+    1.425,
+    4.275
+   ],
+   "litellm": null,
+   "differs": false,
+   "context_length": 1000000,
+   "image": true,
+   "created": 1794795526,
+   "mine": null
+  },
+  {
+   "id": "qwen/qwen4-35b-a3b",
+   "provider": "qwen",
+   "provider_name": "Qwen",
+   "name": "Qwen4 35B A3B",
+   "class": "latt",
+   "price": [
+    0.02,
+    0.15
+   ],
+   "source": "openrouter",
+   "openrouter": [
+    0.02,
+    0.15
+   ],
+   "litellm": null,
+   "differs": false,
+   "context_length": 1048576,
+   "image": true,
+   "created": 1796350868,
+   "mine": null
+  }
+ ]
+}

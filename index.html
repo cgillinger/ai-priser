@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vad kostar AI-modellerna i dag?</title>
+<meta name="description" content="Dagens API-priser för de största AI-modellerna, i kronor och vardagliga mått.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Vad kostar AI-modellerna i dag?</h1>
+  <p class="lead">Listpriser för att anropa de största modellerna via deras API, omräknade till kronor för vardagliga uppgifter. Abonnemang på chattappar ingår inte.</p>
+  <p id="status" role="status">Hämtar priser …</p>
+  <p id="warning" role="alert" hidden></p>
+</header>
+<main>
+  <div class="controls">
+    <label>Leverantör <select id="provider"><option value="">Alla</option></select></label>
+    <label>Prisklass <select id="class"><option value="">Alla</option></select></label>
+    <label class="sortsel">Sortera på <select id="sort"></select></label>
+    <label class="sortsel">Ordning <select id="dir"><option value="1">Billigast först</option><option value="-1">Dyrast först</option></select></label>
+  </div>
+  <details>
+    <summary>Vad betyder måtten?</summary>
+    <div id="explain"></div>
+  </details>
+  <p class="hint">Strecket under ett värde visar kostnaden jämfört med den dyraste modellen i samma kolumn: längre streck, dyrare.</p>
+  <table>
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+  <p id="empty" hidden>Ingen modell matchar filtret. Välj ”Alla” för att se hela listan.</p>
+</main>
+<footer>
+  <h2>Så räknas det</h2>
+  <p>Priset räknas som tokens in gånger inpriset plus tokens ut gånger utpriset, omräknat med dagens kurs. En token är en bit text, ofta en del av ett ord.</p>
+  <p id="basis-intro">Textmängderna i de allmänna måtten är antaganden. De tre app-måtten är uppmätta i appar som faktiskt används.</p>
+  <ul id="basis"></ul>
+  <p>Leverantörerna räknar tokens olika, särskilt för bilder. Jämförelsen är därför ungefärlig. Sidan jämför bara pris, inte kvalitet.</p>
+  <p>Prisklassen bestäms av utpriset per miljon tokens: <span id="classnote"></span>. I varje klass visas leverantörens nyaste modell, så en äldre eller dyrare modell kan saknas.</p>
+  <p>Källor: listpriser från <a href="https://github.com/BerriAI/litellm">LiteLLM</a>, modellista och jämförelsepriser från <a href="https://openrouter.ai/models">OpenRouter</a>, växelkurs från <a href="https://frankfurter.dev">Frankfurter</a>. Saknas en modell hos LiteLLM visas OpenRouters pris, markerat ”OpenRouter”. Skiljer källorna sig märkbart visas båda.</p>
+</footer>
+<noscript><p>Sidan behöver JavaScript för att visa tabellen.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

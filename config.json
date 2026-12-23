@@ -1,0 +1,53 @@
+{
+  "providers": [
+    {"id": "anthropic", "name": "Anthropic", "litellm": "anthropic"},
+    {"id": "openai", "name": "OpenAI", "litellm": "openai"},
+    {"id": "google", "name": "Google", "litellm": "gemini"},
+    {"id": "x-ai", "name": "xAI", "litellm": "xai"},
+    {"id": "mistralai", "name": "Mistral", "litellm": "mistral"},
+    {"id": "deepseek", "name": "DeepSeek", "litellm": "deepseek"},
+    {"id": "qwen", "name": "Qwen", "litellm": "qwen"}
+  ],
+  "exclude": ["cyber", "guard", "image", "banana", "lyria", "voxtral", "codestral", "pixtral", "omni", "-exp", "multi-agent"],
+  "classes": [
+    {"id": "topp", "name": "Topp", "min_output_usd": 15},
+    {"id": "mellan", "name": "Mellan", "min_output_usd": 3},
+    {"id": "latt", "name": "Lätt", "min_output_usd": 0}
+  ],
+  "always_include": [],
+  "mine": [
+    {"pattern": "mistral-small", "label": "Colophon kör denna"},
+    {"pattern": "claude-sonnet", "label": "Rescribe kör denna"},
+    {"pattern": "claude-haiku", "label": "Rescribe kör denna"}
+  ],
+  "diff_threshold": 0.02,
+  "default_sort": "las1000",
+  "measure_groups": [
+    {
+      "name": "Allmänna mått",
+      "intro": "Vardagliga uppgifter med antagna textmängder.",
+      "measures": [
+        {"id": "las1000", "name": "Läsa 1 000 A4-sidor text", "short": "Läsa 1 000 sidor", "in": 800000, "out": 0, "unit": "kr",
+         "help": "Modellen tar emot 1 000 sidor text. Svaret räknas inte med.", "basis": "Antagande: 800 tokens per sida."},
+        {"id": "skriv1000", "name": "Skriva 1 000 A4-sidor text", "short": "Skriva 1 000 sidor", "in": 0, "out": 800000, "unit": "kr",
+         "help": "Modellen skriver 1 000 sidor text. Frågan räknas inte med.", "basis": "Antagande: 800 tokens per sida."},
+        {"id": "chatt", "name": "En vanlig chattfråga med svar", "short": "Chattfrågor per krona", "in": 200, "out": 400, "unit": "per_krona",
+         "help": "Hur många frågor med svar du får för en krona.", "basis": "Antagande: 200 tokens in och 400 ut."},
+        {"id": "roman", "name": "En hel roman in, en sidas sammanfattning ut", "short": "Sammanfatta en roman", "in": 150000, "out": 800, "unit": "kr", "min_context": 160000,
+         "help": "Modellen läser en hel roman och skriver en sida om den.", "basis": "Uppskattning: 150 000 tokens in och 800 ut. Kräver ett kontextfönster på minst 160 000 tokens."}
+      ]
+    },
+    {
+      "name": "Uppmätt i riktiga appar",
+      "intro": "Colophon är ett e-boksbibliotek. Rescribe är ett verktyg som gör inskannade boksidor till text.",
+      "measures": [
+        {"id": "ordforklaring", "name": "Ordförklaring i Colophons läsare", "short": "Ordförklaringar per krona", "in": 124, "out": 115, "unit": "per_krona",
+         "help": "Läsaren markerar ett ord och får det förklarat i sitt sammanhang.", "basis": "Uppmätt: 124 tokens in och 115 ut."},
+        {"id": "metadata", "name": "Metadataförslag för en bok i Colophon", "short": "Bokmetadata per krona", "in": 783, "out": 435, "unit": "per_krona",
+         "help": "AI föreslår serie, ämnen med mera för en bok.", "basis": "Uppmätt: 783 tokens in och 435 ut."},
+        {"id": "rescribe", "name": "Rescribe läser en bok på 300 sidor", "short": "Skriva av en inskannad bok", "in": 813000, "out": 280800, "unit": "kr", "image": true,
+         "help": "AI läser varje sidbild och skriver av den. Direktpris; köläge kostar hälften.", "basis": "Uppmätt: 2 710 tokens in och 936 ut per sida, gånger 300. Kräver bildinmatning."}
+      ]
+    }
+  ]
+}
