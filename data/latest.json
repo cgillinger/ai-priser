@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25T12:17:08+00:00",
- "date": "2026-12-25",
+ "generated_at": "2026-12-26T11:43:06+00:00",
+ "date": "2026-12-26",
  "fx": {
   "usd_sek": 10.5077,
   "date": "2026-12-24"
@@ -912,13 +912,13 @@
    "name": "DeepSeek V4.1 Flash",
    "class": "latt",
    "price": [
-    0.13,
-    0.59
+    0.05,
+    0.24
    ],
    "source": "openrouter",
    "openrouter": [
-    0.13,
-    0.59
+    0.05,
+    0.24
    ],
    "litellm": null,
    "differs": false,
