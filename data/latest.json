@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-26T11:43:06+00:00",
- "date": "2026-12-26",
+ "generated_at": "2026-12-27T11:50:14+00:00",
+ "date": "2026-12-27",
  "fx": {
   "usd_sek": 10.5077,
   "date": "2026-12-24"
@@ -1016,13 +1016,13 @@
    "name": "Qwen3.8 27B",
    "class": "latt",
    "price": [
-    0.06,
-    1.96
+    0.04,
+    2.3
    ],
    "source": "openrouter",
    "openrouter": [
-    0.06,
-    1.96
+    0.04,
+    2.3
    ],
    "litellm": null,
    "differs": false,
