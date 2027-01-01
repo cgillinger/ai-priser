@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-31T13:10:18+00:00",
- "date": "2026-12-31",
+ "generated_at": "2027-01-01T13:42:22+00:00",
+ "date": "2027-01-01",
  "fx": {
-  "usd_sek": 10.5997,
-  "date": "2026-12-30"
+  "usd_sek": 10.607,
+  "date": "2026-12-31"
  },
  "providers": [
   {
@@ -530,6 +530,35 @@
    "local": null
   },
   {
+   "id": "google/gemini-3.8-flash",
+   "provider": "google",
+   "provider_name": "Google",
+   "pricing_url": "https://aistudio.google.com/docs/pricing",
+   "name": "Gemini 3.8 Flash",
+   "class": "mellan",
+   "price": [
+    1.5,
+    7.5
+   ],
+   "source": "litellm",
+   "openrouter": [
+    1.65,
+    8.25
+   ],
+   "litellm": [
+    1.5,
+    7.5
+   ],
+   "differs": true,
+   "tiers": [],
+   "context_length": 1048576,
+   "image": true,
+   "created": 1788362056,
+   "hf_id": "",
+   "mine": null,
+   "local": null
+  },
+  {
    "id": "google/gemini-4-hydrogen",
    "provider": "google",
    "provider_name": "Google",
@@ -583,35 +612,6 @@
    "context_length": 1048576,
    "image": true,
    "created": 1797612338,
-   "hf_id": "",
-   "mine": null,
-   "local": null
-  },
-  {
-   "id": "google/gemini-3.8-flash",
-   "provider": "google",
-   "provider_name": "Google",
-   "pricing_url": "https://aistudio.google.com/docs/pricing",
-   "name": "Gemini 3.8 Flash",
-   "class": "mellan",
-   "price": [
-    0.75,
-    3.75
-   ],
-   "source": "litellm",
-   "openrouter": [
-    0.825,
-    4.125
-   ],
-   "litellm": [
-    0.75,
-    3.75
-   ],
-   "differs": true,
-   "tiers": [],
-   "context_length": 1048576,
-   "image": true,
-   "created": 1788362056,
    "hf_id": "",
    "mine": null,
    "local": null
@@ -912,13 +912,13 @@
    "name": "DeepSeek V4.1 Flash",
    "class": "latt",
    "price": [
-    0.05,
-    0.24
+    0.13,
+    0.59
    ],
    "source": "openrouter",
    "openrouter": [
-    0.05,
-    0.24
+    0.13,
+    0.59
    ],
    "litellm": null,
    "differs": false,
